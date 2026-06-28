@@ -46,10 +46,6 @@ const LocationDetail = ({ selectedLocation, className, ...rest }: Props) => {
                 {selectedLocation?.hours}
               </li>
               <li>
-                <strong>Hours: </strong>
-                {selectedLocation?.hours}
-              </li>
-              <li>
                 <strong>Address: </strong>
                 {selectedLocation?.address1}
                 {selectedLocation?.address2 && (
