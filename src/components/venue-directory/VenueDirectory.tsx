@@ -12,8 +12,6 @@ const VenueDirectory = () => {
     Location | undefined
   >();
 
-  console.log("selectedLocation", selectedLocation);
-
   useEffect(() => {
     axios
       .get<ApiResponse>("https://testapi.io/api/ndenlinger/roveiq")
@@ -23,15 +21,22 @@ const VenueDirectory = () => {
   }, []);
 
   return (
-    <div className="container-xl">
+    <div className="container-xl mt-4">
       <div className="row">
         <Locations
           locations={apiResponse?.data.locations}
+          selectedLocation={selectedLocation}
           setSelectedLocation={setSelectedLocation}
           className="col-12 col-md-3"
         ></Locations>
-        <LocationDetail className="col-12 col-md-5"></LocationDetail>
-        <Ads className="col-12 col-md-4"></Ads>
+        <LocationDetail
+          selectedLocation={selectedLocation}
+          className="col-12 col-md-5"
+        ></LocationDetail>
+        <Ads
+          schedules={apiResponse?.data.schedules}
+          className="col-12 col-md-4"
+        ></Ads>
       </div>
     </div>
   );
